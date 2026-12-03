@@ -656,6 +656,9 @@ addEventListener('scroll', ()=>{
 }, {passive:true});
 
 /* ============ INIT ============ */
+const QA = location.search.includes('qa');
+if(QA){ document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')); }
+if(QA && location.hash){ setTimeout(()=>{ const t=document.querySelector(location.hash); if(t) t.scrollIntoView(); }, 700); }
 buildMarquee('en'); renderPicks('en'); renderBranches('en'); updateBox('en');
 </script>
 </body>
