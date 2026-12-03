@@ -659,7 +659,7 @@ addEventListener('scroll', ()=>{
 const QA = location.search.match(/qa(?:=(\w+))?/);
 if(QA){ document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')); }
 if(QA && QA[1]){ const order=['story','sweets','box','branches']; const idx=order.indexOf(QA[1]);
-  const hide=['.hero','.marq','#story','#sweets','#box'].slice(0, idx+1);
+  const hide=['.hero','.marq','#story','#sweets','#box'].slice(0, idx+2);
   hide.forEach(sel=>{ const el=document.querySelector(sel); if(el && el.id!==QA[1]) el.style.display='none'; }); }
 buildMarquee('en'); renderPicks('en'); renderBranches('en'); updateBox('en');
 </script>
