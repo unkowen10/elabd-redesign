@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Abd — Oriental Sweetness Since 1974 · Concept Redesign</title>
+<meta name="description" content="A concept redesign of El Abd Patisserie — Cairo's oriental sweets house since 1974. Built as a portfolio piece.">
+<style>
+/* ============ FONTS (self-hosted) ============ */
+@font-face{font-family:'AlanSans';src:url('fonts/AlanSans-Variable.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Tajarib';src:url('fonts/Tajarib-Black.otf') format('opentype');font-weight:900;font-display:swap}
+@font-face{font-family:'Tajarib';src:url('fonts/Tajarib-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'KOMission';src:url('fonts/KOMission-Black.otf') format('opentype');font-weight:900;font-display:swap}
+@font-face{font-family:'NaskhPro';src:url('fonts/KAAlNaskhPro-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Najwa';src:url('fonts/Najwa-Arabic-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'FreePal';src:url('fonts/FreePalestine-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Mabroum';src:url('fonts/Mabroum-Variable.ttf') format('truetype');font-weight:100 900;font-display:swap}
+
+/* ============ TOKENS ============ */
+:root{
+  --bg:#0f0a06; --bg2:#150e08; --panel:#1a120a;
+  --cream:#f4e8d2; --muted:rgba(244,232,210,.58); --faint:rgba(244,232,210,.34);
+  --gold:#e7a93e; --caramel:#cd7a30; --pistachio:#a9bf7c; --rose:#d97b5a;
+  --grad:linear-gradient(100deg,#f2c268 0%,#e7a93e 35%,#cd7a30 70%,#d97b5a 100%);
+  --glass:rgba(255,238,214,.055); --glass-strong:rgba(255,238,214,.10);
+  --stroke:rgba(255,228,190,.14); --stroke-soft:rgba(255,228,190,.08);
+  --lat:'AlanSans',ui-sans-serif,system-ui,sans-serif;
+  --ar-d:'Tajarib','KOMission',sans-serif; --ar-b:'NaskhPro','Najwa',serif;
+  --r-lg:28px; --r-md:20px; --r-pill:999px;
+  --ease:cubic-bezier(.22,.9,.28,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--cream);
+  font-family:var(--lat); font-weight:340; font-size:17px; line-height:1.6;
+  overflow-x:hidden; -webkit-font-smoothing:antialiased;
+}
+html[dir="rtl"] body{font-family:var(--ar-b); font-weight:400; letter-spacing:0}
+::selection{background:var(--gold); color:#1a1005}
+img{display:block; max-width:100%}
+a{color:inherit; text-decoration:none}
+button{font:inherit; color:inherit; background:none; border:none; cursor:pointer}
+
+/* ============ GRAIN + PROGRESS ============ */
+.grain{position:fixed; inset:-60%; width:220%; height:220%; pointer-events:none; z-index:2000; opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 9s steps(10) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
+.progress{position:fixed; top:0; left:0; right:0; height:2px; z-index:1500; background:transparent}
+.progress i{display:block; height:100%; width:0%; background:var(--grad)}
+
+/* ============ NAV ============ */
+.nav{position:fixed; top:18px; left:50%; transform:translateX(-50%); z-index:1000;
+  display:flex; align-items:center; gap:26px; padding:10px 22px;
+  background:var(--glass); border:1px solid var(--stroke); border-radius:var(--r-pill);
+  backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 12px 40px rgba(0,0,0,.35); max-width:calc(100vw - 32px)}
+.nav .logo{display:flex; align-items:baseline; gap:8px; font-weight:560; letter-spacing:.14em; font-size:14px; white-space:nowrap}
+.nav .logo b{font-family:'KOMission'; font-size:16px; color:var(--gold); font-weight:900}
+.nav .links{display:flex; gap:20px; font-size:13.5px; color:var(--muted)}
+.nav .links a{transition:color .25s}
+.nav .links a:hover{color:var(--cream)}
+html[dir="rtl"] .nav .links{font-family:var(--ar-b); font-size:14.5px}
+.nav .acts{display:flex; align-items:center; gap:10px}
+.lang{display:flex; border:1px solid var(--stroke); border-radius:var(--r-pill); overflow:hidden; font-size:12.5px}
+.lang button{padding:6px 12px; color:var(--muted); transition:.25s}
+.lang button.on{background:var(--glass-strong); color:var(--gold)}
+.cta{display:inline-flex; align-items:center; gap:8px; padding:9px 18px; border-radius:var(--r-pill);
+  background:var(--grad); color:#221304; font-weight:600; font-size:13.5px; letter-spacing:.02em; white-space:nowrap;
+  transition:transform .3s var(--ease), box-shadow .3s}
+.cta:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(231,169,62,.35)}
+.cta svg{width:15px; height:15px}
+
+/* ============ SHARED ============ */
+.wrap{width:min(1180px, calc(100% - 48px)); margin-inline:auto}
+.eyebrow{display:inline-flex; align-items:center; gap:9px; padding:7px 16px; border-radius:var(--r-pill);
+  border:1px solid var(--stroke); background:var(--glass); backdrop-filter:blur(10px);
+  font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); font-weight:450}
+.eyebrow i{width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 12px var(--gold); animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+html[dir="rtl"] .eyebrow{letter-spacing:0; font-size:13.5px}
+h1,h2,h3{font-weight:560; line-height:1.04; letter-spacing:-.02em}
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3{font-family:var(--ar-d); font-weight:900; letter-spacing:0; line-height:1.25}
+.grad{background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent}
+.reveal{opacity:0; transform:translateY(44px); transition:opacity 1s var(--ease), transform 1s var(--ease)}
+.reveal.in{opacity:1; transform:none}
+.sec-head{display:flex; flex-direction:column; gap:18px; margin-bottom:64px}
+.sec-head h2{font-size:clamp(38px,5.4vw,68px)}
+.sec-head p{max-width:560px; color:var(--muted); font-size:16.5px}
+
+/* ============ HERO ============ */
+.hero{position:relative; min-height:100svh; display:flex; align-items:center; overflow:hidden;
+  background:radial-gradient(1100px 600px at 78% 30%, rgba(231,169,62,.13), transparent 60%),
+             radial-gradient(800px 500px at 12% 85%, rgba(169,191,124,.08), transparent 60%), var(--bg)}
+.hero .wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:center; padding-top:110px; padding-bottom:60px}
+.hero h1{font-size:clamp(52px,7.6vw,108px); margin:26px 0 24px}
+.hero .sub{max-width:480px; color:var(--muted); font-size:17px; margin-bottom:36px}
+.hero .row{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+.ghost{display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border-radius:var(--r-pill);
+  border:1px solid var(--stroke); background:var(--glass); color:var(--cream); font-size:14px; font-weight:450; transition:.3s}
+.ghost:hover{background:var(--glass-strong); transform:translateY(-2px)}
+.hero-art{position:relative; display:flex; justify-content:center}
+.hero-art .halo{position:absolute; inset:8% 4%; border-radius:50%;
+  background:radial-gradient(circle, rgba(231,169,62,.22), transparent 65%); filter:blur(30px)}
+.hero-art img{position:relative; width:min(430px,88%); border-radius:32px;
+  border:1px solid var(--stroke); box-shadow:0 40px 90px rgba(0,0,0,.55);
+  transform-style:preserve-3d; transition:transform .18s ease-out; will-change:transform}
+.badge-rot{position:absolute; bottom:-6px; inset-inline-end:2%; width:118px; height:118px; z-index:5}
+.badge-rot svg{width:100%; height:100%; animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-rot .core{position:absolute; inset:32px; border-radius:50%; background:var(--grad);
+  display:flex; align-items:center; justify-content:center; color:#221304}
+.badge-rot .core svg{width:26px; height:26px; animation:none}
+.scroll-cue{position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--faint); font-size:11px; letter-spacing:.3em; text-transform:uppercase}
+html[dir="rtl"] .scroll-cue{letter-spacing:0; font-size:13px}
+.scroll-cue i{width:1px; height:44px; background:linear-gradient(var(--gold),transparent); animation:drip 1.8s var(--ease) infinite}
+@keyframes drip{0%{transform:scaleY(0); transform-origin:top}55%{transform:scaleY(1); transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0); transform-origin:bottom}}
+
+/* ============ MARQUEE ============ */
+.marq{padding:34px 0; border-block:1px solid var(--stroke-soft); background:var(--bg2); overflow:hidden;
+  display:flex; flex-direction:column; gap:20px}
+.mrow{display:flex; width:max-content; gap:0}
+.mrow span{display:flex; align-items:center; gap:26px; padding-inline-end:26px;
+  font-size:clamp(26px,3.4vw,44px); font-weight:520; letter-spacing:.04em; white-space:nowrap; color:var(--cream)}
+.mrow.outline span{color:transparent; -webkit-text-stroke:1px rgba(244,232,210,.35)}
+.mrow b{width:10px; height:10px; background:var(--gold); transform:rotate(45deg); flex:none}
+html[dir="rtl"] .mrow span{font-family:var(--ar-d); font-weight:900; letter-spacing:0}
+.m1{animation:mscroll 30s linear infinite}
+.m2{animation:mscroll 38s linear infinite reverse}
+@keyframes mscroll{to{transform:translateX(-50%)}}
+
+/* ============ STORY ============ */
+.story{padding:130px 0}
+.story-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:60px; align-items:start}
+.sticky-year{position:sticky; top:120px}
+.sticky-year .yr{font-size:clamp(90px,12vw,170px); font-weight:600; line-height:1;
+  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+  transition:opacity .4s, transform .4s var(--ease)}
+html[dir="rtl"] .sticky-year .yr{font-family:var(--lat); font-weight:600}
+.sticky-year .yr-tag{margin-top:14px; color:var(--muted); font-size:15px; max-width:300px; min-height:48px}
+.tcards{display:flex; flex-direction:column; gap:26px}
+.tcard{padding:34px 32px; border-radius:var(--r-lg); border:1px solid var(--stroke-soft);
+  background:linear-gradient(160deg, var(--glass), transparent 65%);
+  backdrop-filter:blur(8px); transition:border-color .4s, transform .4s var(--ease)}
+.tcard:hover{border-color:var(--stroke); transform:translateY(-4px)}
+.tcard .n{font-size:13px; letter-spacing:.2em; color:var(--gold); font-weight:520; margin-bottom:12px; text-transform:uppercase}
+.tcard h3{font-size:26px; margin-bottom:10px}
+.tcard p{color:var(--muted); font-size:15.5px}
+
+/* ============ SWEETS (stacking panels) ============ */
+.sweets{padding:60px 0 40px}
+.stack{display:flex; flex-direction:column; gap:34px}
+.panel{position:sticky; top:96px; border-radius:34px; border:1px solid var(--stroke);
+  background:linear-gradient(150deg,#1d130a 0%,#130d07 70%);
+  overflow:hidden; min-height:440px; display:grid; grid-template-columns:1fr 1fr; align-items:center;
+  box-shadow:0 -20px 60px rgba(0,0,0,.45)}
+.panel .pic{position:relative; height:100%; min-height:320px; display:flex; align-items:center; justify-content:center; overflow:hidden}
+.panel .pic::before{content:""; position:absolute; inset:0; background:radial-gradient(420px 300px at 50% 55%, rgba(231,169,62,.16), transparent 70%)}
+.panel .pic img{width:min(380px,80%); border-radius:26px; border:1px solid var(--stroke);
+  box-shadow:0 30px 70px rgba(0,0,0,.5); transition:transform .25s ease-out; will-change:transform}
+.panel .txt{padding:52px 48px}
+.panel .tag{display:inline-block; padding:5px 14px; border-radius:var(--r-pill); border:1px solid var(--stroke);
+  font-size:11.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); margin-bottom:20px}
+html[dir="rtl"] .panel .tag{letter-spacing:0; font-size:13px}
+.panel h3{font-size:clamp(34px,4vw,54px); margin-bottom:14px}
+.panel p{color:var(--muted); max-width:400px; margin-bottom:24px; font-size:16px}
+.price{display:flex; align-items:baseline; gap:12px}
+.price b{font-size:26px; color:var(--gold); font-weight:580}
+.price s{color:var(--faint); font-size:15px}
+.price small{color:var(--faint); font-size:13px; letter-spacing:.06em}
+
+/* ============ BOX BUILDER ============ */
+.box{padding:130px 0}
+.box-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:start}
+.picks{display:flex; flex-direction:column; gap:14px}
+.pick{display:flex; align-items:center; gap:16px; padding:14px 18px; border-radius:var(--r-md);
+  border:1px solid var(--stroke-soft); background:var(--glass); backdrop-filter:blur(8px); transition:border-color .3s}
+.pick:hover{border-color:var(--stroke)}
+.pick img{width:58px; height:58px; object-fit:cover; border-radius:14px; border:1px solid var(--stroke-soft); flex:none}
+.pick .nm{flex:1; min-width:0}
+.pick .nm b{display:block; font-weight:520; font-size:16.5px}
+.pick .nm small{color:var(--faint); font-size:13px}
+.step{display:flex; align-items:center; gap:12px}
+.step button{width:34px; height:34px; border-radius:50%; border:1px solid var(--stroke);
+  display:flex; align-items:center; justify-content:center; font-size:18px; color:var(--cream);
+  transition:.25s; background:var(--glass)}
+.step button:hover{background:var(--glass-strong); border-color:var(--gold); color:var(--gold)}
+.step .q{min-width:24px; text-align:center; font-weight:560; font-size:16px}
+.tray{position:sticky; top:110px; padding:30px; border-radius:var(--r-lg); border:1px solid var(--stroke);
+  background:linear-gradient(160deg, var(--glass-strong), var(--glass) 60%); backdrop-filter:blur(14px);
+  box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.tray h3{font-size:22px; margin-bottom:4px}
+.tray .cap{color:var(--faint); font-size:13.5px; margin-bottom:18px}
+.slots{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:22px}
+.slot{aspect-ratio:1; border-radius:12px; border:1px dashed rgba(255,228,190,.18);
+  display:flex; align-items:center; justify-content:center; transition:.35s var(--ease); overflow:hidden}
+.slot.full{border-style:solid; border-color:var(--gold); background:rgba(231,169,62,.14); transform:scale(1.02)}
+.slot svg{width:22px; height:22px; opacity:.9}
+.meter{height:7px; border-radius:99px; background:rgba(255,228,190,.1); overflow:hidden; margin-bottom:18px}
+.meter i{display:block; height:100%; width:0%; background:var(--grad); border-radius:99px; transition:width .45s var(--ease)}
+.tray .tot{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:18px}
+.tray .tot b{font-size:30px; color:var(--gold); font-weight:580}
+.tray .tot span{color:var(--faint); font-size:13.5px}
+.tray .row{display:flex; gap:12px}
+.tray .row .cta{flex:1; justify-content:center; padding:13px}
+.tray .row .ghost{padding:13px 20px}
+.note{margin-top:16px; font-size:12.5px; color:var(--faint); text-align:center}
+
+/* ============ BRANCHES ============ */
+.branches{padding:60px 0 140px}
+.bgrid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.bcard{padding:26px 24px; border-radius:var(--r-md); border:1px solid var(--stroke-soft);
+  background:var(--glass); backdrop-filter:blur(8px); transition:.35s var(--ease)}
+.bcard:hover{transform:translateY(-5px); border-color:var(--stroke); background:var(--glass-strong)}
+.bcard .pin{width:38px; height:38px; border-radius:12px; background:rgba(231,169,62,.14);
+  display:flex; align-items:center; justify-content:center; margin-bottom:16px}
+.bcard .pin svg{width:18px; height:18px; color:var(--gold)}
+.bcard b{display:block; font-size:17px; font-weight:540; margin-bottom:4px}
+.bcard small{color:var(--faint); font-size:13.5px; line-height:1.5; display:block}
+.hotline{margin-top:60px; padding:54px 40px; border-radius:34px; text-align:center;
+  border:1px solid var(--stroke); position:relative; overflow:hidden;
+  background:radial-gradient(600px 300px at 50% 0%, rgba(231,169,62,.14), transparent 70%), var(--bg2)}
+.hotline .num{font-size:clamp(56px,9vw,110px); font-weight:620; line-height:1;
+  background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:.04em}
+.hotline p{color:var(--muted); margin-top:12px}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--stroke-soft); padding:54px 0 44px; background:var(--bg2)}
+.foot{display:flex; justify-content:space-between; gap:30px; flex-wrap:wrap; align-items:flex-start}
+.foot .brand b{font-family:'KOMission'; color:var(--gold); font-size:20px}
+.foot .brand p{color:var(--faint); font-size:13px; max-width:340px; margin-top:10px}
+.foot .col small{display:block; color:var(--faint); font-size:13px; line-height:2}
+.foot .col b{font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:8px}
+.disclaimer{margin-top:40px; padding-top:22px; border-top:1px solid var(--stroke-soft);
+  color:var(--faint); font-size:12.5px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 920px){
+  .nav{gap:14px; padding:9px 14px}
+  .nav .links{display:none}
+  .hero .wrap{grid-template-columns:1fr; padding-top:120px; text-align:center}
+  .hero .sub{margin-inline:auto}
+  .hero .row{justify-content:center}
+  .hero-art{order:-1; margin-top:10px}
+  .hero-art img{width:min(300px,72%)}
+  .badge-rot{width:92px; height:92px}
+  .badge-rot .core{inset:25px}
+  .story-grid,.box-grid{grid-template-columns:1fr}
+  .sticky-year{position:static; margin-bottom:8px}
+  .panel{grid-template-columns:1fr; min-height:0; position:static}
+  .panel .pic{min-height:250px; padding-top:26px}
+  .panel .txt{padding:8px 28px 36px; text-align:center}
+  .panel p{margin-inline:auto}
+  .price{justify-content:center}
+  .bgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 520px){
+  .wrap{width:calc(100% - 36px)}
+  .bgrid{grid-template-columns:1fr}
+  .slots{grid-template-columns:repeat(4,1fr)}
+  .cta{font-size:12.5px; padding:9px 14px}
+  .hero h1{font-size:clamp(44px,13vw,60px)}
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="progress"><i id="prog"></i></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="logo" href="#top"><b data-en="العبد" data-ar="العبد">العبد</b><span data-en="EL ABD" data-ar="EL ABD">EL ABD</span></a>
+  <div class="links">
+    <a href="#story" data-en="Story" data-ar="الحكاية">Story</a>
+    <a href="#sweets" data-en="Sweets" data-ar="الحلويات">Sweets</a>
+    <a href="#box" data-en="Build a Box" data-ar="اعمل علبتك">Build a Box</a>
+    <a href="#branches" data-en="Branches" data-ar="الفروع">Branches</a>
+  </div>
+  <div class="acts">
+    <div class="lang">
+      <button id="btnEn" class="on">EN</button>
+      <button id="btnAr">عربي</button>
+    </div>
+    <a class="cta" href="tel:17111">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span data-en="17111" data-ar="17111">17111</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-txt">
+      <span class="eyebrow reveal"><i></i><span data-en="El Abd Patisserie · Cairo, since 1974" data-ar="حلويات العبد · القاهرة، منذ ١٩٧٤">El Abd Patisserie · Cairo, since 1974</span></span>
+      <h1 class="reveal">
+        <span data-en="Sweetness" data-ar="الحلاوة">Sweetness</span><br>
+        <span class="grad" data-en="is our mother" data-ar="لغتنا">is our mother</span><br>
+        <span data-en="tongue." data-ar="الأم.">tongue.</span>
+      </h1>
+      <p class="sub reveal" data-en="From one little shop on Talaat Harb Street to 111 branches across Egypt — kunafa, kahk, baklava and everything in between, made the way Cairo remembers it." data-ar="من محل صغير في شارع طلعت حرب إلى ١١١ فرعًا في كل مصر — كنافة وكحك وبقلاوة وكل ما بينهم، بنفس الطعم اللي القاهرة فاكراه.">From one little shop on Talaat Harb Street to 111 branches across Egypt — kunafa, kahk, baklava and everything in between, made the way Cairo remembers it.</p>
+      <div class="row reveal">
+        <a class="cta" href="#sweets"><span data-en="Taste the collection" data-ar="دوّق التشكيلة">Taste the collection</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="ghost" href="#story"><span data-en="Our story" data-ar="حكايتنا">Our story</span></a>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <div class="halo"></div>
+      <img id="heroImg" src="img/kunafa.webp" alt="Kunafa with pistachio">
+      <div class="badge-rot">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+          <text fill="#f4e8d2" font-size="10.5" letter-spacing="2.5" font-family="AlanSans,sans-serif">
+            <textPath href="#circ">SINCE 1974 · EL ABD · CAIRO ·</textPath>
+          </text>
+        </svg>
+        <div class="core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5L8 13.8 2 9.2h7.6z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span data-en="scroll to taste" data-ar="انزل تدوّق">scroll to taste</span><i></i></div>
+</header>
+
+<!-- MARQUEE -->
+<section class="marq" aria-hidden="true">
+  <div class="mrow m1" id="m1"></div>
+  <div class="mrow outline m2" id="m2"></div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><i></i><span data-en="The story" data-ar="الحكاية">The story</span></span>
+      <h2><span data-en="From Talaat Harb" data-ar="من طلعت حرب">From Talaat Harb</span><br><span class="grad" data-en="to every home." data-ar="لكل بيت.">to every home.</span></h2>
+    </div>
+    <div class="story-grid">
+      <div class="sticky-year reveal">
+        <div class="yr" id="yr">1974</div>
+        <p class="yr-tag" id="yrTag" data-en="One shop, one street, one promise: fresh every single day." data-ar="محل واحد، شارع واحد، ووعد واحد: طازة كل يوم.">One shop, one street, one promise: fresh every single day.</p>
+      </div>
+      <div class="tcards">
+        <div class="tcard reveal" data-yr="1974" data-tag-en="One shop, one street, one promise: fresh every single day." data-tag-ar="محل واحد، شارع واحد، ووعد واحد: طازة كل يوم.">
+          <div class="n" data-en="1974 · Downtown Cairo" data-ar="١٩٧٤ · وسط البلد">1974 · Downtown Cairo</div>
+          <h3 data-en="Where it all began" data-ar="هنا بدأ كل شيء">Where it all began</h3>
+          <p data-en="The first El Abd branch opens on Talaat Harb Street, baking Eastern and Western sweets and writing the first line of a name Egypt would grow up with." data-ar="أول فرع للعبد يفتح في شارع طلعت حرب، بيخبز حلويات شرقية وغربية، ويكتب أول سطر في اسم مصر كلها هتكبر معاه.">The first El Abd branch opens on Talaat Harb Street, baking Eastern and Western sweets and writing the first line of a name Egypt would grow up with.</p>
+        </div>
+        <div class="tcard reveal" data-yr="1996" data-tag-en="Downtown gets a second landmark." data-tag-ar="وسط البلد تاخد معلم تاني.">
+          <div class="n" data-en="1996 · 26th of July Street" data-ar="١٩٩٦ · شارع ٢٦ يوليو">1996 · 26th of July Street</div>
+          <h3 data-en="A second address" data-ar="عنوان تاني">A second address</h3>
+          <p data-en="Demand outgrows the first shop, and a second branch opens on 26th of July Street — still in the downtown that made it." data-ar="الطلب يكبر عن المحل الأول، ويفتح فرع تاني في شارع ٢٦ يوليو — لسه في وسط البلد اللي صنعته.">Demand outgrows the first shop, and a second branch opens on 26th of July Street — still in the downtown that made it.</p>
+        </div>
+        <div class="tcard reveal" data-yr="2011" data-tag-en="From the counter to every supermarket shelf." data-tag-ar="من على الكاونتر لكل رف في السوبرماركت.">
+          <div class="n" data-en="2011 · Nationwide" data-ar="٢٠١١ · كل المحافظات">2011 · Nationwide</div>
+          <h3 data-en="Into every home" data-ar="لجوّه كل بيت">Into every home</h3>
+          <p data-en="Kahk el Eid, Halawet Mouled and Yameesh Ramadan reach the largest supermarket chains in Egypt — the feast now travels to you." data-ar="كحك العيد وحلاوة المولد وياميش رمضان يوصلوا لأكبر سلاسل السوبرماركت في مصر — العيد بقى ييجي لحد عندك.">Kahk el Eid, Halawet Mouled and Yameesh Ramadan reach the largest supermarket chains in Egypt — the feast now travels to you.</p>
+        </div>
+        <div class="tcard reveal" data-yr="2023" data-tag-en="111 branches — and still baking daily." data-tag-ar="١١١ فرع — ولسه بيخبزوا كل يوم.">
+          <div class="n" data-en="2019 → Today · Everywhere" data-ar="٢٠١٩ ← النهارده · في كل حتة">2019 → Today · Everywhere</div>
+          <h3 data-en="111 branches strong" data-ar="١١١ فرع ويكبر">111 branches strong</h3>
+          <p data-en="From Mall of Arabia to City Center Almaza, eleven new stores in four years — and the ovens still start before sunrise, every single morning." data-ar="من مول العرب لسيتي سنتر ألماظة، ١١ فرع جديد في ٤ سنين — والأفران لسه بتشتغل قبل الشروق، كل يوم.">From Mall of Arabia to City Center Almaza, eleven new stores in four years — and the ovens still start before sunrise, every single morning.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SWEETS -->
+<section class="sweets" id="sweets">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><i></i><span data-en="The collection" data-ar="التشكيلة">The collection</span></span>
+      <h2><span data-en="Five decades of" data-ar="خمسين سنة">Five decades of</span><br><span class="grad" data-en="golden layers." data-ar="طبقات دهبية.">golden layers.</span></h2>
+    </div>
+    <div class="stack">
+
+      <div class="panel">
+        <div class="pic"><img class="tilt" src="img/kunafa.webp" alt="Kunafa" loading="lazy"></div>
+        <div class="txt">
+          <span class="tag" data-en="Oriental · Signature" data-ar="شرقي · التوقيع">Oriental · Signature</span>
+          <h3 data-en="Kunafa" data-ar="كنافة">Kunafa</h3>
+          <p data-en="Shredded kataifi baked to a deep gold, soaked in syrup and crowned with crushed pistachio. The queen of the Egyptian table." data-ar="شعيرية الكنافة بتتحمر لحد الدهبي، بتتشرب شربات وتتتوّج بفستق مجروش. ملكة السفرة المصرية.">Shredded kataifi baked to a deep gold, soaked in syrup and crowned with crushed pistachio. The queen of the Egyptian table.</p>
+          <div class="price"><b data-en="EGP 45" data-ar="٤٥ جنيه">EGP 45</b><small data-en="per piece · concept price" data-ar="للقطعة · سعر استرشادي">per piece · concept price</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="pic"><img class="tilt" src="img/baklava.webp" alt="Baklava" loading="lazy"></div>
+        <div class="txt">
+          <span class="tag" data-en="Oriental · Layers" data-ar="شرقي · طبقات">Oriental · Layers</span>
+          <h3 data-en="Baklava" data-ar="بقلاوة">Baklava</h3>
+          <p data-en="Paper-thin phyllo, forty layers deep, holding pistachio, cashew and walnut under a glaze of honey." data-ar="جلاش رفيع زي الورق، أربعين طبقة، حابسة فستق وكاجو وجوز تحت طبقة عسل.">Paper-thin phyllo, forty layers deep, holding pistachio, cashew and walnut under a glaze of honey.</p>
+          <div class="price"><b data-en="EGP 35" data-ar="٣٥ جنيه">EGP 35</b><small data-en="per piece · concept price" data-ar="للقطعة · سعر استرشادي">per piece · concept price</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="pic"><img class="tilt" src="img/kahk.webp" alt="Kahk" loading="lazy"></div>
+        <div class="txt">
+          <span class="tag" data-en="Seasonal · Eid" data-ar="موسمي · العيد">Seasonal · Eid</span>
+          <h3 data-en="Kahk" data-ar="كحك">Kahk</h3>
+          <p data-en="Buttery, date-filled, buried under a snowfall of powdered sugar. Eid morning does not start without it." data-ar="زبدة وعجوة وسكر بودرة زي الثلج. صباحية العيد مبتبدأش من غيره.">Buttery, date-filled, buried under a snowfall of powdered sugar. Eid morning does not start without it.</p>
+          <div class="price"><b data-en="EGP 15" data-ar="١٥ جنيه">EGP 15</b><small data-en="per piece · concept price" data-ar="للقطعة · سعر استرشادي">per piece · concept price</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="pic"><img class="tilt" src="img/basbousa.webp" alt="Basbousa" loading="lazy"></div>
+        <div class="txt">
+          <span class="tag" data-en="Oriental · Classic" data-ar="شرقي · كلاسيك">Oriental · Classic</span>
+          <h3 data-en="Basbousa" data-ar="بسبوسة">Basbousa</h3>
+          <p data-en="Golden semolina, soaked through with syrup, finished with a whole almond on every square." data-ar="سميد دهبي متشرب شربات لآخره، وكل مربع متتوّج بالوزة بتاعته.">Golden semolina, soaked through with syrup, finished with a whole almond on every square.</p>
+          <div class="price"><b data-en="EGP 25" data-ar="٢٥ جنيه">EGP 25</b><small data-en="per piece · concept price" data-ar="للقطعة · سعر استرشادي">per piece · concept price</small></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="pic"><img class="tilt" src="img/gateau.webp" alt="Gateau" loading="lazy"></div>
+        <div class="txt">
+          <span class="tag" data-en="Western · Patisserie" data-ar="غربي · جاتوه">Western · Patisserie</span>
+          <h3 data-en="Gâteau" data-ar="جاتوه">Gâteau</h3>
+          <p data-en="The French corner of the house: layered sponge, silk cream and a mirror of dark chocolate glaze." data-ar="الركن الفرنسي في البيت: طبقات إسفنج وكريمة ناعمة ومراية شوكولاتة غامقة.">The French corner of the house: layered sponge, silk cream and a mirror of dark chocolate glaze.</p>
+          <div class="price"><b data-en="EGP 55" data-ar="٥٥ جنيه">EGP 55</b><small data-en="per piece · concept price" data-ar="للقطعة · سعر استرشادي">per piece · concept price</small></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOX BUILDER -->
+<section class="box" id="box">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><i></i><span data-en="Interactive" data-ar="جرّب بنفسك">Interactive</span></span>
+      <h2><span data-en="Build your" data-ar="اعمل">Build your</span> <span class="grad" data-en="own box." data-ar="علبتك بنفسك.">own box.</span></h2>
+      <p data-en="Twelve slots. Six classics. Mix it the way you would at the counter on Talaat Harb — then call it in." data-ar="١٢ مكان و٦ كلاسيكيات. ركّب علبتك زي ما بتعمل على الكاونتر في طلعت حرب — وبعدين اطلبها.">Twelve slots. Six classics. Mix it the way you would at the counter on Talaat Harb — then call it in.</p>
+    </div>
+    <div class="box-grid">
+      <div class="picks reveal" id="picks"></div>
+      <div class="tray reveal">
+        <h3 data-en="Your box" data-ar="علبتك">Your box</h3>
+        <p class="cap"><span id="capTxt">0</span> <span data-en="of 12 pieces" data-ar="من ١٢ قطعة">of 12 pieces</span></p>
+        <div class="slots" id="slots"></div>
+        <div class="meter"><i id="meter"></i></div>
+        <div class="tot">
+          <span data-en="Total" data-ar="الإجمالي">Total</span>
+          <b id="total">EGP 0</b>
+        </div>
+        <div class="row">
+          <a class="cta" href="tel:17111"><span data-en="Order by phone" data-ar="اطلب تليفونيًا">Order by phone</span></a>
+          <button class="ghost" id="reset"><span data-en="Reset" data-ar="من الأول">Reset</span></button>
+        </div>
+        <p class="note" data-en="Concept demo — prices and ordering are illustrative." data-ar="نسخة استعراضية — الأسعار والطلب للتوضيح فقط.">Concept demo — prices and ordering are illustrative.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANCHES -->
+<section class="branches" id="branches">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><i></i><span data-en="Find us" data-ar="هتلاقينا">Find us</span></span>
+      <h2><span data-en="Around every" data-ar="قريبين منك">Around every</span><br><span class="grad" data-en="corner in Cairo." data-en-2="" data-ar="في كل حتة.">corner in Cairo.</span></h2>
+    </div>
+    <div class="bgrid reveal" id="bgrid"></div>
+    <div class="hotline reveal">
+      <span class="eyebrow"><i></i><span data-en="One number for everything" data-ar="رقم واحد لكل حاجة">One number for everything</span></span>
+      <div class="num">17111</div>
+      <p data-en="Daily, 9:00 AM – 11:45 PM · Delivery across Cairo &amp; Giza" data-ar="يوميًا، من ٩ صباحًا لـ ١١:٤٥ مساءً · دليفري في القاهرة والجيزة">Daily, 9:00 AM – 11:45 PM · Delivery across Cairo &amp; Giza</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand">
+        <b>العبد</b>
+        <p data-en="Oriental sweetness, baked in Cairo since 1974. 111 branches, one recipe: fresh, generous, and made for sharing." data-ar="حلاوة شرقية بتتخبز في القاهرة من ١٩٧٤. ١١١ فرع ووصفة واحدة: طازة، كريمة، ومعمولة للمشاركة.">Oriental sweetness, baked in Cairo since 1974. 111 branches, one recipe: fresh, generous, and made for sharing.</p>
+      </div>
+      <div class="col">
+        <b data-en="Visit" data-ar="زورنا">Visit</b>
+        <small data-en="25 Talaat Harb St, Downtown Cairo" data-ar="٢٥ شارع طلعت حرب، وسط البلد">25 Talaat Harb St, Downtown Cairo</small>
+        <small data-en="Open daily 9:00 – 23:45" data-ar="يوميًا ٩:٠٠ – ٢٣:٤٥">Open daily 9:00 – 23:45</small>
+      </div>
+      <div class="col">
+        <b data-en="Contact" data-ar="كلمنا">Contact</b>
+        <small>17111</small>
+        <small>support@elabdfoods.com</small>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <span data-en="Concept redesign for portfolio purposes — not affiliated with or endorsed by El Abd Foods." data-ar="ريديزاين استعراضي لأغراض البورتفوليو — غير تابع أو معتمد من حلويات العبد.">Concept redesign for portfolio purposes — not affiliated with or endorsed by El Abd Foods.</span>
+      <span data-en="Designed &amp; built by Tito Sumo" data-ar="تصميم وتنفيذ تيتو سومو">Designed &amp; built by Tito Sumo</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ I18N ============ */
+const root = document.documentElement;
+function setLang(l){
+  const ar = l === 'ar';
+  root.lang = l; root.dir = ar ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    const v = ar ? el.dataset.ar : el.dataset.en;
+    if(v !== undefined) el.textContent = v;
+  });
+  document.getElementById('btnEn').classList.toggle('on', !ar);
+  document.getElementById('btnAr').classList.toggle('on', ar);
+  buildMarquee(l); renderPicks(l); renderBranches(l); updateBox(l);
+}
+document.getElementById('btnEn').onclick = ()=>setLang('en');
+document.getElementById('btnAr').onclick = ()=>setLang('ar');
+
+/* ============ MARQUEE ============ */
+const sweetsNames = [
+  {en:'KUNAFA', ar:'كنافة'}, {en:'BASBOUSA', ar:'بسبوسة'}, {en:'BAKLAVA', ar:'بقلاوة'},
+  {en:'KAHK', ar:'كحك'}, {en:'MILLE-FEUILLE', ar:'ميل فييه'}, {en:'GHURAYBA', ar:'غريبة'},
+  {en:'PETIT FOUR', ar:'بيتي فور'}, {en:'ÉCLAIR', ar:'إكلير'}, {en:'GÂTEAU', ar:'جاتوه'}
+];
+function buildMarquee(l){
+  const items = sweetsNames.map(s=> l==='ar' ? s.ar : s.en);
+  const half = items.map(n=>`<span>${n}<b></b></span>`).join('');
+  document.getElementById('m1').innerHTML = half + half;
+  document.getElementById('m2').innerHTML = half + half;
+}
+
+/* ============ BOX BUILDER ============ */
+const menu = [
+  {id:'kunafa',   en:'Kunafa',   ar:'كنافة',   pen:'Pistachio crown', par:'تاج فستق',    price:45, img:'img/kunafa.webp',   col:'#e7a93e'},
+  {id:'baklava',  en:'Baklava',  ar:'بقلاوة',  pen:'40 layers',       par:'٤٠ طبقة',     price:35, img:'img/baklava.webp',  col:'#cd7a30'},
+  {id:'kahk',     en:'Kahk',     ar:'كحك',     pen:'Date filled',     par:'محشي عجوة',   price:15, img:'img/kahk.webp',     col:'#f4e8d2'},
+  {id:'basbousa', en:'Basbousa', ar:'بسبوسة',  pen:'Whole almond',    par:'باللوزة',     price:25, img:'img/basbousa.webp', col:'#d99a4e'},
+  {id:'gateau',   en:'Gâteau',   ar:'جاتوه',   pen:'Dark glaze',      par:'جلييز غامق',  price:55, img:'img/gateau.webp',   col:'#8a5a3b'},
+  {id:'boxmix',   en:'Mini mix', ar:'ميني ميكس', pen:'A bit of all',  par:'من كل حاجة',  price:30, img:'img/box.webp',      col:'#a9bf7c'}
+];
+const CAP = 12;
+const cart = {};
+menu.forEach(m=>cart[m.id]=0);
+
+function renderPicks(l){
+  const ar = l==='ar';
+  document.getElementById('picks').innerHTML = menu.map(m=>`
+    <div class="pick">
+      <img src="${m.img}" alt="${m.en}">
+      <div class="nm"><b>${ar?m.ar:m.en}</b><small>${ar?m.par:m.pen} · ${ar?'':'EGP '}${ar? m.price + ' جنيه' : m.price}</small></div>
+      <div class="step">
+        <button data-a="-" data-id="${m.id}" aria-label="less">−</button>
+        <span class="q" id="q-${m.id}">0</span>
+        <button data-a="+" data-id="${m.id}" aria-label="more">+</button>
+      </div>
+    </div>`).join('');
+  document.querySelectorAll('.step button').forEach(b=>{
+    b.onclick = ()=>{
+      const id = b.dataset.id, d = b.dataset.a==='+' ? 1 : -1;
+      const total = Object.values(cart).reduce((a,c)=>a+c,0);
+      cart[id] = Math.max(0, Math.min(CAP, cart[id]+d));
+      if(d>0 && total>=CAP) cart[id] = Math.min(cart[id], cart[id]); // cap enforced below
+      let sum = Object.values(cart).reduce((a,c)=>a+c,0);
+      if(sum>CAP){ cart[id]-= (sum-CAP); }
+      updateBox(l);
+    };
+  });
+}
+function updateBox(l){
+  const ar = l==='ar';
+  const count = Object.values(cart).reduce((a,c)=>a+c,0);
+  const total = menu.reduce((a,m)=>a+cart[m.id]*m.price,0);
+  menu.forEach(m=>{ const q=document.getElementById('q-'+m.id); if(q) q.textContent=cart[m.id]; });
+  document.getElementById('capTxt').textContent = count;
+  document.getElementById('total').textContent = ar ? total + ' جنيه' : 'EGP ' + total;
+  document.getElementById('meter').style.width = (count/CAP*100) + '%';
+  const slots = document.getElementById('slots');
+  let html = '';
+  const flat = [];
+  menu.forEach(m=>{ for(let i=0;i<cart[m.id];i++) flat.push(m.col); });
+  for(let i=0;i<CAP;i++){
+    const c = flat[i];
+    html += c
+      ? `<div class="slot full" style="background:${c}26;border-color:${c}"><svg viewBox="0 0 24 24" fill="${c}"><circle cx="12" cy="12" r="7"/></svg></div>`
+      : `<div class="slot"></div>`;
+  }
+  slots.innerHTML = html;
+}
+document.getElementById('reset').onclick = ()=>{ menu.forEach(m=>cart[m.id]=0); updateBox(root.lang); };
+
+/* ============ BRANCHES ============ */
+const branches = [
+  {en:['Talaat Harb — Flagship','25 Talaat Harb St, Downtown Cairo'], ar:['طلعت حرب — الفرع الرئيسي','٢٥ شارع طلعت حرب، وسط البلد']},
+  {en:['26th of July','26 July St, Downtown Cairo'], ar:['٢٦ يوليو','شارع ٢٦ يوليو، وسط البلد']},
+  {en:['City Stars','Phase 1, Level 1, Nasr City'], ar:['سيتي ستارز','المرحلة الأولى، الدور الأول، مدينة نصر']},
+  {en:['Mall of Arabia','Gate 3, 6th of October, Giza'], ar:['مول العرب','بوابة ٣، ٦ أكتوبر، الجيزة']},
+  {en:['Mohandessin','Gameat el Dewal St'], ar:['المهندسين','شارع جامعة الدول']},
+  {en:['5th Settlement','Concord Plaza, 90th St'], ar:['التجمع الخامس','كونكورد بلازا، شارع التسعين']}
+];
+function renderBranches(l){
+  const ar = l==='ar';
+  document.getElementById('bgrid').innerHTML = branches.map(b=>{
+    const t = ar ? b.ar : b.en;
+    return `<div class="bcard">
+      <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <b>${t[0]}</b><small>${t[1]}</small></div>`;
+  }).join('');
+}
+
+/* ============ SCROLL FX ============ */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const yrEl = document.getElementById('yr'), yrTag = document.getElementById('yrTag');
+const yio = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    const c = e.target;
+    yrEl.style.opacity = 0; yrEl.style.transform = 'translateY(10px)';
+    setTimeout(()=>{
+      yrEl.textContent = c.dataset.yr;
+      yrTag.textContent = root.lang==='ar' ? c.dataset.tagAr : c.dataset.tagEn;
+      yrEl.style.opacity = 1; yrEl.style.transform = 'none';
+    }, 200);
+  }
+}), {threshold:.6});
+document.querySelectorAll('.tcard').forEach(c=>yio.observe(c));
+
+addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  document.getElementById('prog').style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+}, {passive:true});
+
+/* ============ TILT ============ */
+function tilt(el, strength){
+  el.addEventListener('mousemove', e=>{
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX-r.left)/r.width-.5, y = (e.clientY-r.top)/r.height-.5;
+    el.style.transform = `perspective(800px) rotateY(${x*strength}deg) rotateX(${-y*strength}deg)`;
+  });
+  el.addEventListener('mouseleave', ()=>{ el.style.transform='perspective(800px) rotateY(0) rotateX(0)'; });
+}
+const hi = document.getElementById('heroImg');
+if(matchMedia('(pointer:fine)').matches){ tilt(hi, 10); document.querySelectorAll('.tilt').forEach(t=>tilt(t, 7)); }
+
+addEventListener('scroll', ()=>{
+  const y = scrollY;
+  if(y < innerHeight) hi.style.translate = `0 ${y*0.12}px`;
+}, {passive:true});
+
+/* ============ INIT ============ */
+buildMarquee('en'); renderPicks('en'); renderBranches('en'); updateBox('en');
+</script>
+</body>
+</html>
